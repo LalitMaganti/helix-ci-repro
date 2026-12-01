@@ -27,6 +27,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Runner hardware
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Linux) echo "Model name: $(lscpu | sed -n 's/^Model name: *//p' | head -1)";;
+            macOS) echo "Model name: $(sysctl -n machdep.cpu.brand_string)";;
+            Windows) echo "Model name: $(powershell -NoProfile -Command '(Get-CimInstance Win32_Processor).Name')";;
+          esac
       - name: Apply variant
         if: matrix.variant == 'after'
         shell: bash
