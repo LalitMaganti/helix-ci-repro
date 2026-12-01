@@ -21,6 +21,8 @@ jobs:
     env:
       RUST_BACKTRACE: 1
       HELIX_LOG_LEVEL: info
+      # Swatinem/rust-cache, which upstream uses, sets this for the whole job.
+      CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@v4
         with:
